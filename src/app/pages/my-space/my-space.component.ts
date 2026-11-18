@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { FileMetadata } from '../../core/interface/FileMetadata';
 import { FileService } from '../../core/service/file.service';
+import { UserService } from '../../core/service/user.service';
 import { Title } from '@angular/platform-browser';
 
 // Filter type for the file list view
@@ -19,6 +20,7 @@ export type FileFilter = 'ALL' | 'ACTIVE' | 'EXPIRED';
 export class MySpaceComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly fileService = inject(FileService);
+  private readonly userService = inject(UserService);
   private readonly titleService = inject(Title);
 
   // Core data arrays
@@ -96,6 +98,12 @@ export class MySpaceComponent implements OnInit {
   deleteFile(fileId: number | null | undefined, event: Event): void {
     event.stopPropagation(); // Avoids firing parent row item click navigations
     
+    // route to the login page if the user is no more connected
+    if (!this.userService.isLoggedIn()) {
+      void this.router.navigate(['/']);
+      return;
+    }
+
     // 1. Stop if the ID is missing
     if (fileId === null || fileId === undefined) {
       console.error('File ID is missing. Cannot proceed with deletion.');
@@ -103,7 +111,7 @@ export class MySpaceComponent implements OnInit {
     }
     
     // 2. proceed the deletion if action is confirmed by the user
-    if (confirm('Este-vous sûr de vouloir supprimer définitivement ce package de fichiers partagés?')) {
+    if (confirm('Este-vous sûr de vouloir supprimer définitivement ce fichier?')) {
       this.fileService.deleteFile(fileId).subscribe({
         next: () => {
           this.allFiles = this.allFiles.filter(f => f.id !== fileId);

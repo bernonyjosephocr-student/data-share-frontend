@@ -33,7 +33,7 @@ export class UserService {
    * Saves the backend JWT token upon successful login/registration.
    */
   saveToken(token: string): void {
-    console.info('Saving token to localStorage:', token);
+    console.info('Saving token to localStorage:', token!=null);
     localStorage.setItem(this.TOKEN_KEY, token);
   }
 
