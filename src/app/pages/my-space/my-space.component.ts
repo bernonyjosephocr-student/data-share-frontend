@@ -48,7 +48,7 @@ export class MySpaceComponent implements OnInit {
     this.fileService.fetchFilesForUser().subscribe({
         next: (data: FileMetadata[]) => {
           this.allFiles = data;
-          console.info('Fetched user files catalog:', this.allFiles);
+          console.info('Fetched user files catalog:', this.allFiles.length);
           this.applyFilter(this.activeFilter); // Refresh list display logic
           this.isLoading = false;
         },
@@ -66,7 +66,7 @@ export class MySpaceComponent implements OnInit {
   isFileExpired(expiryDateStr: string): boolean {
     const expiryDate = new Date(expiryDateStr);
     const currentDate = new Date();
-    currentDate.setHours(0, 0, 0, 0); // Normalized to midnight for safe daily calculations
+    // we do not normalize to midnight. we consider the right and strict time at T instant.
     return expiryDate.getTime() < currentDate.getTime();
   }
 
