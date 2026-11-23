@@ -44,9 +44,9 @@ export class LoginComponent {
         this.isSubmitting = false;
         
         // Handling the error message
-        if (error.error && typeof error.error === 'object' && error.error.message) {
+        if (error.error && typeof error.error === 'object') {
           // JSON msg
-          this.errorMessage = error.error.message;
+          this.errorMessage = error.error.message || (Object.values(error.error)[0] as string);
         } else if (error.error && typeof error.error === 'string') {
           // Text msg
           this.errorMessage = error.error;
