@@ -64,7 +64,6 @@ export class FileDownloadComponent implements OnInit {
 
       // Parse the second index string block segment representing the payload
       const payloadJson = atob(segments[1]);
-      console.info('Decoded payload JSON:', payloadJson);
       const payload: DownloadPayload = JSON.parse(payloadJson);
 
       this.fileName = payload.fileName;
@@ -99,7 +98,6 @@ export class FileDownloadComponent implements OnInit {
    * Posts credentials to Spring Boot cluster endpoint and downloads the resulting native attachment.
    */
   onExecuteDownload(): void {
-    console.info
     if (this.isExpired || !this.token || (this.isPasswordRequired && this.downloadForm.invalid)) {
       this.errorMessage = this.isExpired || !this.token ? 'Token invalide.' : 'Mot de passe requis.';
       console.debug('Download attempt blocked due to invalid state:', this.errorMessage);

@@ -30,7 +30,7 @@ export class FileService {
 
     // Trigger an explicit POST streaming query receiving raw stream format arrays block context
   downloadFile(payloadRequest: any): Observable<Blob> {
-    console.log('Downloading file with request:', payloadRequest);
+    console.log('Downloading file.');
     return this.httpClient.post(`${this.filesEndpoint}/download`, payloadRequest, { responseType: 'blob' });
   }
 

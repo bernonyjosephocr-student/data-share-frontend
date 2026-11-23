@@ -73,9 +73,8 @@ export class UserService {
       // Date.now() returns time in milliseconds, so we divide by 1000.
       const currentTimestampInSeconds = Math.floor(Date.now() / 1000);
 
-      // Returns true if the current time is before the expiration time
-      if (payload.exp > currentTimestampInSeconds) {
-        console.info
+      // Returns the token if the current time is before the expiration time
+      if (payload.exp > currentTimestampInSeconds) {        
         return token;
       } else {
         console.warn('Token has expired.');

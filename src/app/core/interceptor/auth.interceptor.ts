@@ -25,7 +25,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   // If no token exists or if it's an unrelated/public endpoint, skip modification
   if (!token || !isBackendRequest || isPublicEndpoint) {
-    console.info('No token to attach for  {}', req.url);
+    console.info('No token to attach for url; ', req.url);
     return next(req);
   }
 
@@ -35,6 +35,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       Authorization: `Bearer ${token}`
     }
   });
-  console.info(`Attaching token to request for {}:`, req.url);
+  console.info(`Attaching token to request for url:`, req.url);
   return next(authReq);
 };

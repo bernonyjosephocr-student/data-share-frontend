@@ -129,9 +129,8 @@ export class UploadComponent implements OnInit {
     this.fileService.uploadFile(this.userService.getToken(), formData).subscribe({
       next: (fileUploadResponse) => {
         this.isUploading = false;
-        console.log('File uploaded successfully. Received download token:', fileUploadResponse.downloadToken);
+        console.log('File uploaded successfully. Received download token:', fileUploadResponse.downloadToken != null);
         this.generatedDownloadToken = fileUploadResponse.downloadToken;
-        console.log('File uploaded successfully. Received download token:', this.generatedDownloadToken);
         // Switch view state straight to success layout panels
         this.currentStep = 'UPLOAD_SUCCESS';
       },
