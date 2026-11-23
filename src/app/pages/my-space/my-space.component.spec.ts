@@ -5,6 +5,7 @@ import { jest } from '@jest/globals';
 
 import { MySpaceComponent } from './my-space.component';
 import { FileService } from '../../core/service/file.service';
+import { UserService } from '../../core/service/user.service';
 import { FileMetadata } from '../../core/interface/FileMetadata';
 
 describe('MySpaceComponent', () => {
@@ -16,6 +17,10 @@ describe('MySpaceComponent', () => {
     deleteFile: jest.fn().mockReturnValue(of(undefined))
   };
 
+  const userService = {
+    isLoggedIn: jest.fn().mockReturnValue(true)
+  };
+
   beforeEach(async () => {
     jest.clearAllMocks();
 
@@ -24,6 +29,7 @@ describe('MySpaceComponent', () => {
       providers: [
         provideRouter([]),
         { provide: FileService, useValue: fileService }
+        { provide: UserService, useValue: userService }
       ]
     }).compileComponents();
 
@@ -32,6 +38,7 @@ describe('MySpaceComponent', () => {
   });
 
   afterEach(() => {
+    localStorage.clear();
     jest.restoreAllMocks();
   });
 
@@ -74,6 +81,7 @@ describe('MySpaceComponent', () => {
 
     component.deleteFile(file.id, event);
 
+    expect(userService.isLoggedIn).toHaveBeenCalled();
     expect(event.stopPropagation).toHaveBeenCalled();
     expect(fileService.deleteFile).toHaveBeenCalledWith(file.id);
     expect(component.allFiles).toEqual([]);
